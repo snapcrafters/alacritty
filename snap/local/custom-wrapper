@@ -15,5 +15,8 @@ if [ -r /usr/share/X11/xkb/rules/evdev ]; then
 fi
 # Fix for the wrong cursor loaded opening X11 apps from alacritty terminal
 export XCURSOR_PATH="/usr/share/icons"
+# desktop-launch points these at modules this snap doesn't ship. Alacritty has no
+# use for them, but host applications lose dconf, TLS and image loaders.
+unset GIO_MODULE_DIR GDK_PIXBUF_MODULE_FILE GDK_PIXBUF_MODULEDIR
 
 exec "$@"
